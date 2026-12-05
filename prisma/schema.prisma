@@ -1,0 +1,190 @@
+// Farha data model.
+// The guest list (Rsvp) is the core of the system. Later phases add tables that point at
+// Event and Rsvp (CheckIn, Table/seating, EventShare, Payment) without changing these.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AccountType {
+  HOST
+  PLANNER
+}
+
+// Placeholder tier names: rename freely, the code only checks FREE as the default.
+enum PlanTier {
+  FREE
+  STANDARD
+  PREMIUM
+}
+
+enum Lang {
+  ar
+  en
+}
+
+enum EventType {
+  WEDDING
+  ENGAGEMENT
+  GRADUATION
+  GATHERING
+  OTHER
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum RsvpStatus {
+  ATTENDING
+  NOT_ATTENDING
+}
+
+// Digits used on the invite: 123 or ١٢٣
+enum Numerals {
+  LATIN
+  ARABIC_INDIC
+}
+
+enum UserRole {
+  OWNER
+  STAFF
+}
+
+model Account {
+  id        String      @id @default(cuid())
+  type      AccountType @default(HOST)
+  name      String
+  phone     String?     @unique
+  email     String?     @unique
+  logoUrl   String? // planners only (Phase 3)
+  planTier  PlanTier    @default(FREE)
+  signupRef String? // e.g. "invite": measures sign-ups that came from the invite footer
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  users  User[]
+  events Event[]
+}
+
+// A login. Belongs to an account so planners can add staff later.
+model User {
+  id           String   @id @default(cuid())
+  accountId    String
+  account      Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  name         String?
+  email        String?  @unique
+  phone        String?  @unique // phone / WhatsApp OTP login later
+  passwordHash String? // null for OTP-only users later
+  role         UserRole @default(OWNER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions Session[]
+
+  @@index([accountId])
+}
+
+model Session {
+  id        String   @id // sha256 of the random cookie token, never the token itself
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Event {
+  id           String      @id @default(cuid())
+  accountId    String
+  account      Account     @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  slug         String      @unique // readable part + random suffix, e.g. ahmed-sara-x7k2q9pm
+  themeId      String // key in src/themes/registry.ts
+  themeOptions Json? // per-event layout options a theme allows
+  defaultLang  Lang        @default(ar)
+  type         EventType   @default(WEDDING)
+  isWomenEvent Boolean     @default(false)
+
+  titleAr    String
+  titleEn    String?
+  initialsAr String? // wax seal on the envelope
+  initialsEn String?
+
+  startsAt DateTime // stored in UTC
+  endsAt   DateTime?
+  timezone String    @default("Asia/Muscat")
+
+  venueNameAr String?
+  venueNameEn String?
+  mapsUrl     String?
+  messageAr   String?
+  messageEn   String?
+  numerals    Numerals @default(LATIN)
+
+  status EventStatus @default(DRAFT)
+
+  // Invite password: 4 digits, AES-256-GCM encrypted (not hashed) so the host can share it.
+  passwordEnabled   Boolean @default(false)
+  passwordSecret    String?
+  familyCodeEnabled Boolean @default(false)
+  familyCode        String?
+
+  maxGuestsPerRsvp Int     @default(5)
+  maxTotalRsvps    Int? // cap on PEOPLE attending (sum of guestCount); null = no cap
+  rsvpOpen         Boolean @default(true)
+
+  publishedAt DateTime?
+  archivedAt  DateTime?
+  deleteAfter DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  rsvps Rsvp[]
+
+  @@index([accountId])
+  @@index([status, deleteAfter])
+}
+
+model Rsvp {
+  id         String     @id @default(cuid())
+  eventId    String
+  event      Event      @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  status     RsvpStatus
+  guestCount Int        @default(0) // 0 when NOT_ATTENDING
+  name       String?
+  lang       Lang       @default(ar)
+  guestCode  String     @unique // random; future QR check-in and "change my reply" link
+  isDeleted  Boolean    @default(false) // host removed a fake or duplicate reply
+  deletedAt  DateTime?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  @@index([eventId, isDeleted, status])
+}
+
+// Fixed-window rate limiter that survives restarts and needs no Redis.
+model RateLimit {
+  key        String   @id // e.g. "rsvp:<eventId>:<ipHash>"
+  count      Int
+  windowEnds DateTime
+
+  @@index([windowEnds])
+}
+
+// Clicks on the "Made with Farha" invite footer.
+model ReferralVisit {
+  id        String   @id @default(cuid())
+  source    String // "invite"
+  themeId   String?
+  createdAt DateTime @default(now())
+
+  @@index([source, createdAt])
+}
