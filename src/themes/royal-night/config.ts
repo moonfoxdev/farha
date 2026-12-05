@@ -1,5 +1,5 @@
 import type { ThemeConfig } from "../types";
-import { playfair, reemKufi } from "../fonts";
+import { playfair, notoKufi } from "../fonts";
 import { Crest, Divider, Pattern } from "./decor";
 
 export const royalNight: ThemeConfig = {
@@ -15,7 +15,7 @@ export const royalNight: ThemeConfig = {
     onAccent: "#0E1A2E",
     line: "#2C4060",
   },
-  fonts: { arabic: reemKufi, latin: playfair },
+  fonts: { arabic: notoKufi, latin: playfair },
   opening: {
     style: "envelope",
     paper: "#123F3A",
