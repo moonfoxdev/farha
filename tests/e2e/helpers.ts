@@ -25,7 +25,7 @@ export function freshIp(): string {
   return `10.${process.pid % 250}.${Math.floor(ipCounter / 250)}.${ipCounter % 250}`;
 }
 
-export async function useFreshIp(page: Page) {
+export async function withFreshIp(page: Page) {
   await page.context().setExtraHTTPHeaders({ "x-forwarded-for": freshIp() });
 }
 

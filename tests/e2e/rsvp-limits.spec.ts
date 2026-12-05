@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { freshIp, postRsvp, skipOpening, slug, typeOnKeypad, useFreshIp } from "./helpers";
+import { freshIp, postRsvp, skipOpening, slug, typeOnKeypad, withFreshIp } from "./helpers";
 
 // Server-side enforcement: these call the API directly, bypassing the UI entirely.
 test.describe.serial("limits event: maxGuestsPerRsvp = 3, maxTotalRsvps = 5 people", () => {
@@ -72,7 +72,7 @@ test("family code is enforced on the server", async ({ request }) => {
 });
 
 test("wrong family code in the UI shows a friendly error", async ({ page }) => {
-  await useFreshIp(page);
+  await withFreshIp(page);
   await page.goto(`/i/${slug("omaniHeritageEn")}`);
   await skipOpening(page);
   await page.getByTestId("rsvp-yes").click();

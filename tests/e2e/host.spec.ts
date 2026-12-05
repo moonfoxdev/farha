@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
-import { postRsvp, slug, useFreshIp } from "./helpers";
+import { postRsvp, slug, withFreshIp } from "./helpers";
 
 async function login(page: Page, password = "farha-demo-2026") {
-  await useFreshIp(page);
+  await withFreshIp(page);
   await page.goto("/lang?to=en&next=/login"); // dashboard in English for stable selectors
   await page.locator('input[name="email"]').fill("demo@farha.om");
   await page.locator('input[name="password"]').fill(password);

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { DEMO, expectNoHorizontalOverflow, skipOpening, slug, typeOnKeypad, useFreshIp } from "./helpers";
+import { DEMO, expectNoHorizontalOverflow, skipOpening, slug, typeOnKeypad, withFreshIp } from "./helpers";
 
 // Every theme, in Arabic and English, on a 360×740 Android-sized screen.
 for (const key of Object.keys(DEMO) as (keyof typeof DEMO)[]) {
@@ -7,7 +7,7 @@ for (const key of Object.keys(DEMO) as (keyof typeof DEMO)[]) {
   for (const lang of ["ar", "en"] as const) {
     test.describe(`${demo.theme} · ${lang}`, () => {
       test.beforeEach(async ({ page }) => {
-        await useFreshIp(page);
+        await withFreshIp(page);
         await page.goto(`/i/${slug(key)}/${lang}`);
         if (demo.pin) {
           await expect(page.getByTestId("password-gate")).toBeVisible();

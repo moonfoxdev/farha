@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { DEMO, freshIp, slug, typeOnKeypad, useFreshIp } from "./helpers";
+import { DEMO, freshIp, slug, typeOnKeypad, withFreshIp } from "./helpers";
 
 for (const key of Object.keys(DEMO) as (keyof typeof DEMO)[]) {
   test(`${DEMO[key].theme}: invite sends noindex (header + meta)`, async ({ page }) => {
@@ -43,7 +43,7 @@ test("password gate: event details are not sent before the code is entered", asy
 });
 
 test("password gate: wrong code shows an error, right code opens", async ({ page }) => {
-  await useFreshIp(page);
+  await withFreshIp(page);
   await page.goto(`/i/${slug("royalNightWomen")}`);
   await typeOnKeypad(page, "gate-keypad", "0000");
   await expect(page.getByTestId("gate-error")).not.toBeEmpty();
