@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "invitedTitle": "You're invited",
+    "invitedDescription": "Open your invitation"
+  },
+  "invite": {
+    "skip": "Tap to skip",
+    "openingLabel": "Opening your invitation",
+    "switchLanguage": "العربية",
+    "dateHeading": "Date & time",
+    "venueHeading": "Venue",
+    "openMaps": "Open in Google Maps",
+    "womenOnly": "Women's celebration",
+    "notFoundTitle": "Invitation not found",
+    "notFoundBody": "Please check the link you received."
+  },
+  "countdown": {
+    "heading": "Counting down",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "started": "The celebration has begun!",
+    "ended": "This celebration has ended. Thank you for being part of it."
+  },
+  "rsvp": {
+    "heading": "Will you attend?",
+    "attending": "Attending ✓",
+    "notAttending": "Can't make it",
+    "howMany": "How many people, including you?",
+    "decrease": "One less",
+    "increase": "One more",
+    "maxNote": "Up to {max} people",
+    "nameLabel": "Your name (optional)",
+    "familyCodeHeading": "Family code",
+    "familyCodeHint": "Enter the 4-digit code from your invitation message",
+    "send": "Send my reply",
+    "sending": "Sending…",
+    "back": "Back",
+    "consent": "Your information is only shared with the host.",
+    "thanksAttendingTitle": "Thank you!",
+    "thanksAttending": "We can't wait to see you. Your reply for {count} has been sent.",
+    "thanksNotAttendingTitle": "Thank you for letting us know",
+    "thanksNotAttending": "You'll be missed. Your reply has been sent to the host.",
+    "peopleOne": "1 person",
+    "peopleMany": "{count} people",
+    "closedTitle": "Replies are closed",
+    "closed": "The host is no longer accepting replies.",
+    "fullTitle": "This event is full",
+    "full": "All places have been taken. You can still let the host know you can't make it.",
+    "errorBadCode": "That family code isn't right. Please check your invitation message.",
+    "errorTooMany": "Only {max} places are left. Please lower the number.",
+    "errorRateLimited": "Too many attempts. Please wait a few minutes and try again.",
+    "errorGeneric": "Something went wrong. Please try again."
+  },
+  "gate": {
+    "heading": "This invitation is private",
+    "hint": "Enter the 4-digit code from your invitation message",
+    "wrong": "That code isn't right. Please try again.",
+    "rateLimited": "Too many attempts. Please wait a few minutes.",
+    "unlock": "Open invitation"
+  },
+  "keypad": {
+    "delete": "Delete",
+    "clear": "Clear",
+    "digitsEntered": "{count} of 4 digits entered"
+  },
+  "footer": {
+    "madeWith": "Made with Farha"
+  },
+  "site": {
+    "tagline": "Beautiful invitations, sent in one WhatsApp link.",
+    "comingSoon": "Coming soon to Oman and the Gulf.",
+    "hostLogin": "Host login",
+    "switchLanguage": "العربية"
+  },
+  "auth": {
+    "loginHeading": "Host login",
+    "email": "Email",
+    "password": "Password",
+    "login": "Log in",
+    "logout": "Log out",
+    "invalid": "Email or password is incorrect.",
+    "rateLimited": "Too many attempts. Please wait and try again."
+  },
+  "dashboard": {
+    "heading": "Your events",
+    "noEvents": "No events yet.",
+    "view": "View invite",
+    "manage": "Manage",
+    "attendingPeople": "People attending",
+    "notAttending": "Not attending",
+    "replies": "Replies",
+    "guestList": "Guest list",
+    "name": "Name",
+    "people": "People",
+    "status": "Reply",
+    "time": "Time",
+    "anonymous": "(no name)",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this reply?",
+    "noReplies": "No replies yet.",
+    "share": "Share",
+    "shareWhatsAppAr": "Share on WhatsApp (Arabic)",
+    "shareWhatsAppEn": "Share on WhatsApp (English)",
+    "inviteLink": "Invite link",
+    "passwordIs": "Invite code: {code}",
+    "familyCodeIs": "Family code: {code}",
+    "back": "All events",
+    "statusDRAFT": "Draft",
+    "statusPUBLISHED": "Published",
+    "statusARCHIVED": "Archived"
+  },
+  "share": {
+    "message": "You're invited to {title} 💌\nOpen your invitation:\n{url}",
+    "password": "Invite code: {code}",
+    "familyCode": "Family code for your reply: {code}"
+  }
+}

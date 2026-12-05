@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "invitedTitle": "دعوة خاصة لك",
+    "invitedDescription": "افتح دعوتك"
+  },
+  "invite": {
+    "skip": "اضغط للتخطي",
+    "openingLabel": "جارٍ فتح دعوتك",
+    "switchLanguage": "English",
+    "dateHeading": "الموعد",
+    "venueHeading": "المكان",
+    "openMaps": "افتح في خرائط Google",
+    "womenOnly": "حفل نسائي",
+    "notFoundTitle": "الدعوة غير موجودة",
+    "notFoundBody": "يرجى التأكد من الرابط الذي وصلك."
+  },
+  "countdown": {
+    "heading": "العد التنازلي",
+    "days": "يوم",
+    "hours": "ساعة",
+    "minutes": "دقيقة",
+    "seconds": "ثانية",
+    "started": "بدأ الاحتفال!",
+    "ended": "انتهى الحفل. شكرًا لمشاركتكم فرحتنا."
+  },
+  "rsvp": {
+    "heading": "هل ستحضر؟",
+    "attending": "سأحضر ✓",
+    "notAttending": "لن أتمكن من الحضور",
+    "howMany": "كم عدد الحضور، بما فيهم أنت؟",
+    "decrease": "إنقاص واحد",
+    "increase": "زيادة واحد",
+    "maxNote": "حتى {max} أشخاص",
+    "nameLabel": "اسمك (اختياري)",
+    "familyCodeHeading": "رمز العائلة",
+    "familyCodeHint": "أدخل الرمز المكوّن من ٤ أرقام من رسالة الدعوة",
+    "send": "إرسال الرد",
+    "sending": "جارٍ الإرسال…",
+    "back": "رجوع",
+    "consent": "معلوماتك تُشارك مع صاحب الدعوة فقط.",
+    "thanksAttendingTitle": "شكرًا لك!",
+    "thanksAttending": "بانتظارك. تم إرسال ردك لـ {count}.",
+    "thanksNotAttendingTitle": "شكرًا لإبلاغنا",
+    "thanksNotAttending": "سنفتقدك. تم إرسال ردك إلى صاحب الدعوة.",
+    "peopleOne": "شخص واحد",
+    "peopleMany": "{count} أشخاص",
+    "closedTitle": "انتهى استقبال الردود",
+    "closed": "لم يعد صاحب الدعوة يستقبل الردود.",
+    "fullTitle": "اكتمل العدد",
+    "full": "اكتملت جميع الأماكن. لا يزال بإمكانك إبلاغ صاحب الدعوة بعدم تمكنك من الحضور.",
+    "errorBadCode": "رمز العائلة غير صحيح. يرجى مراجعة رسالة الدعوة.",
+    "errorTooMany": "تبقّى {max} أماكن فقط. يرجى تقليل العدد.",
+    "errorRateLimited": "محاولات كثيرة. يرجى الانتظار بضع دقائق ثم المحاولة مرة أخرى.",
+    "errorGeneric": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+  },
+  "gate": {
+    "heading": "هذه دعوة خاصة",
+    "hint": "أدخل الرمز المكوّن من ٤ أرقام من رسالة الدعوة",
+    "wrong": "الرمز غير صحيح. حاول مرة أخرى.",
+    "rateLimited": "محاولات كثيرة. يرجى الانتظار بضع دقائق.",
+    "unlock": "افتح الدعوة"
+  },
+  "keypad": {
+    "delete": "حذف",
+    "clear": "مسح",
+    "digitsEntered": "تم إدخال {count} من ٤ أرقام"
+  },
+  "footer": {
+    "madeWith": "صُنعت بواسطة فرحة"
+  },
+  "site": {
+    "tagline": "دعوات أنيقة تصل برابط واحد على واتساب.",
+    "comingSoon": "قريبًا في عُمان والخليج.",
+    "hostLogin": "دخول أصحاب الدعوات",
+    "switchLanguage": "English"
+  },
+  "auth": {
+    "loginHeading": "دخول أصحاب الدعوات",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "login": "دخول",
+    "logout": "خروج",
+    "invalid": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "rateLimited": "محاولات كثيرة. يرجى الانتظار ثم المحاولة مرة أخرى."
+  },
+  "dashboard": {
+    "heading": "مناسباتك",
+    "noEvents": "لا توجد مناسبات بعد.",
+    "view": "عرض الدعوة",
+    "manage": "إدارة",
+    "attendingPeople": "عدد الحضور",
+    "notAttending": "لن يحضروا",
+    "replies": "الردود",
+    "guestList": "قائمة الضيوف",
+    "name": "الاسم",
+    "people": "العدد",
+    "status": "الرد",
+    "time": "الوقت",
+    "anonymous": "(بدون اسم)",
+    "delete": "حذف",
+    "deleteConfirm": "حذف هذا الرد؟",
+    "noReplies": "لا توجد ردود بعد.",
+    "share": "مشاركة",
+    "shareWhatsAppAr": "مشاركة على واتساب (عربي)",
+    "shareWhatsAppEn": "مشاركة على واتساب (إنجليزي)",
+    "inviteLink": "رابط الدعوة",
+    "passwordIs": "رمز الدعوة: {code}",
+    "familyCodeIs": "رمز العائلة: {code}",
+    "back": "كل المناسبات",
+    "statusDRAFT": "مسودة",
+    "statusPUBLISHED": "منشورة",
+    "statusARCHIVED": "مؤرشفة"
+  },
+  "share": {
+    "message": "يسعدنا دعوتكم إلى {title} 💌\nافتحوا الدعوة من هنا:\n{url}",
+    "password": "رمز الدعوة: {code}",
+    "familyCode": "رمز العائلة للرد: {code}"
+  }
+}

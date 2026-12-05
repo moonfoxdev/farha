@@ -1,0 +1,17 @@
+/*
+ * Farha brand tokens: the homepage, login and dashboard use only these.
+ * Swap colours, fonts and the logo here; nothing else needs to change.
+ * (Invite themes have their own tokens in src/themes/*.)
+ */
+:root {
+  --brand-bg: #fbf7f2;
+  --brand-surface: #ffffff;
+  --brand-text: #2b2420;
+  --brand-muted: #6f655d;
+  --brand-primary: #8a3a5c; /* placeholder: replace with the real brand colour */
+  --brand-on-primary: #ffffff;
+  --brand-line: #e8dfd6;
+  --brand-danger: #b42318;
+  --brand-font: system-ui, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+  --brand-logo-text: "فرحة · Farha";
+}

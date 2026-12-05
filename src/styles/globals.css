@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "./brand.css";
+
+/* Tailwind colour names mapped to runtime CSS variables. */
+@theme inline {
+  --color-t-bg: var(--t-bg);
+  --color-t-surface: var(--t-surface);
+  --color-t-text: var(--t-text);
+  --color-t-muted: var(--t-muted);
+  --color-t-accent: var(--t-accent);
+  --color-t-accent-strong: var(--t-accent-strong);
+  --color-t-on-accent: var(--t-on-accent);
+  --color-t-line: var(--t-line);
+
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-text: var(--brand-text);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-on-primary: var(--brand-on-primary);
+  --color-brand-line: var(--brand-line);
+  --color-brand-danger: var(--brand-danger);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Invite typography: the script of the page's language leads, the other is the fallback. */
+.invite-root:lang(ar) {
+  font-family: var(--font-ar), var(--font-latin), serif;
+}
+.invite-root:lang(en) {
+  font-family: var(--font-latin), var(--font-ar), serif;
+}
+
+.site-root {
+  font-family: var(--brand-font);
+}
+
+/* Big, obvious focus ring for keyboard and switch users. */
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
