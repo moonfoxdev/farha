@@ -28,6 +28,14 @@ async function makeEvent(accountId: string, key: string, data: Omit<Prisma.Event
 }
 
 async function main() {
+  // On deploy: only seed a brand-new, empty database (never touches real data).
+  if (process.env.SEED_IF_EMPTY === "1") {
+    if (process.env.SEED_DEMO !== "1" || (await db.account.count()) > 0) {
+      console.log("Seed skipped (set SEED_DEMO=1 on an empty database to add demo data).");
+      return;
+    }
+  }
+
   const email = "demo@farha.om";
   const password = process.env.SEED_HOST_PASSWORD || "farha-demo-2026";
 
@@ -110,6 +118,8 @@ async function main() {
   );
 
   if (process.env.SEED_TEST_EVENTS === "1") {
+    // Test database only: clear rate-limit windows left over from earlier runs.
+    await db.rateLimit.deleteMany({});
     const base = { defaultLang: "en" as const, titleAr: "اختبار", startsAt: inDays(10), mapsUrl, themeId: "classic-gold" };
     slugs.push(await makeEvent(account.id, "limits", { ...base, titleEn: "Limits Test", maxGuestsPerRsvp: 3, maxTotalRsvps: 5 }));
     slugs.push(await makeEvent(account.id, "closed", { ...base, titleEn: "Closed Test", rsvpOpen: false }));

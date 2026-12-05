@@ -1,0 +1,14 @@
+# Local PostgreSQL for development:  docker compose up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: farha
+    ports:
+      - "5432:5432"
+    volumes:
+      - farha-pg:/var/lib/postgresql/data
+volumes:
+  farha-pg:
